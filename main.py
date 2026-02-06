@@ -1,3 +1,4 @@
+from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -22,11 +23,16 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Student Managemenent System")
 
         file_menu_item = self.menuBar().addMenu("&File")
+        edit_menu_item = self.menuBar().addMenu("&Edit")
         help_menu_item = self.menuBar().addMenu("&Help")
 
         add_student_action = QAction("Add Student", self)
         add_student_action.triggered.connect(self.insert)
         file_menu_item.addAction(add_student_action)
+
+        search_action = QAction("Search", self)
+        search_action.triggered.connect(self.search)
+        edit_menu_item.addAction(search_action)
 
         about_action = QAction("About", self)
         help_menu_item.addAction(about_action)
@@ -51,11 +57,15 @@ class MainWindow(QMainWindow):
         dialog = InsertDialog()
         dialog.exec()
 
+    def search(self):
+        search_dialog = SearchDialog()
+        search_dialog.exec()
+
 
 class InsertDialog(QDialog):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Insert Studetn Data")
+        self.setWindowTitle("Insert Student Data")
         self.setFixedWidth(300)
         self.setFixedHeight(300)
         
@@ -96,6 +106,28 @@ class InsertDialog(QDialog):
         cursor.close()
         connection.close()
         main_window.load_data()
+
+
+class SearchDialog(QDialog):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Search Student")
+        self.setFixedWidth(300)
+        self.setFixedHeight(300)
+
+        layout = QVBoxLayout()
+
+        # Add search widget
+        self.search_box = QLineEdit()
+        self.search_box.setPlaceholderText("Search")
+        layout.addWidget(self.search_box)
+
+        # Add a search button
+        button = QPushButton("Search")
+        # button.clicked.connect(self.add_student)
+        layout.addWidget(button)
+
+        self.setLayout(layout)
 
 
 app = QApplication(sys.argv)
